@@ -1,6 +1,6 @@
 # Data and generated artefacts
 # Source clips, including Raw_video/holdout/
-Raw_video/
+/Raw_video/
 *.mp4
 *.mov
 *.mkv
@@ -8,8 +8,8 @@ Raw_video/
 *.avi
 # Model binaries are release assets, not repository files (see README,
 # "Install and run", and scripts/download_models.py for names and SHA-256)
-models/
-outputs/
+/models/
+/outputs/
 *.onnx
 *.ort
 *.npz
