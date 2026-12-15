@@ -50,6 +50,11 @@ def _ffmpeg(*args: str) -> None:
     subprocess.run([FFMPEG, "-v", "error", "-y", *args], check=True)
 
 
+def _has_display_rotation() -> bool:
+    out = subprocess.run([FFMPEG, "-v", "quiet", "-h", "full"], capture_output=True, text=True).stdout
+    return "-display_rotation" in out
+
+
 def _testsrc(out: Path, *extra: str, size: str = "128x96", n: int = 12, rate: int = 25) -> Path:
     _ffmpeg("-f", "lavfi", "-i", f"testsrc2=size={size}:rate={rate}", "-frames:v", str(n), *extra, str(out))
     return out
@@ -108,7 +113,11 @@ def test_duplicate_frames_flagged_but_small_motion_is_not(tmp_path: Path) -> Non
 def test_rotation_metadata_is_applied(tmp_path: Path) -> None:
     raw = _testsrc(tmp_path / "raw.mp4", "-vf", "transpose=1", "-c:v", "libx264", "-pix_fmt", "yuv420p")
     rot = tmp_path / "rot.mp4"
-    _ffmpeg("-i", str(raw), "-c", "copy", "-metadata:s:v:0", "rotate=90", str(rot))
+    # Newer ffmpeg ignores the "rotate" tag and has -display_rotation instead.
+    if _has_display_rotation():
+        _ffmpeg("-display_rotation:v:0", "90", "-i", str(raw), "-c", "copy", str(rot))
+    else:
+        _ffmpeg("-i", str(raw), "-c", "copy", "-metadata:s:v:0", "rotate=90", str(rot))
     ref = _testsrc(tmp_path / "ref.mp4", "-c:v", "libx264", "-pix_fmt", "yuv420p")
     info = probe(rot)
     assert info.rotation == 90
@@ -208,7 +217,10 @@ def test_hdr_transfer_is_reported_not_fatal(tmp_path: Path) -> None:
         pytest.skip("libx265 not available")
     p = _testsrc(
         tmp_path / "hdr.mp4", "-c:v", "libx265", "-pix_fmt", "yuv420p10le", "-color_trc", "smpte2084",
-        "-color_primaries", "bt2020", "-colorspace", "bt2020nc", "-x265-params", "log-level=error", n=4,
+        "-color_primaries", "bt2020", "-colorspace", "bt2020nc",
+        # Newer ffmpeg takes the colour tags from the frames, not the options above.
+        "-vf", "format=yuv420p10le,setparams=color_trc=smpte2084:color_primaries=bt2020:colorspace=bt2020nc",
+        "-x265-params", "log-level=error", n=4,
     )  # fmt: skip
     info = probe(p)
     assert info.hdr_transfer is not None
