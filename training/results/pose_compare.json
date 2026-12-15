@@ -1,0 +1,350 @@
+{
+ "rtmpose_t_halpe26_256x192.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 56,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.012448778109357385,
+   "p90_frac_person_h": 0.08022488643509056,
+   "median_ball_radii": 0.11659183158203344,
+   "p90_ball_radii": 0.555203033088491,
+   "share_within_0.5_ball_radius": 0.892,
+   "share_within_1_ball_radius": 0.9333333333333333
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.013147375017418222,
+   "p90_frac_person_h": 0.09459624766545374,
+   "median_ball_radii": 0.1347498869330158,
+   "p90_ball_radii": 0.6747141677415072,
+   "share_within_0.5_ball_radius": 0.8416547788873039,
+   "share_within_1_ball_radius": 0.9343794579172611
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.0220402650612029,
+   "p90_frac_person_h": 0.11072404227763391,
+   "median_ball_radii": 0.21067071427867984,
+   "p90_ball_radii": 0.790956354172214,
+   "share_within_0.5_ball_radius": 0.800599700149925,
+   "share_within_1_ball_radius": 0.9220389805097451
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.02489755621871477,
+   "p90_frac_person_h": 0.1565129305611343,
+   "median_ball_radii": 0.24287058938660358,
+   "p90_ball_radii": 1.2301950319795703,
+   "share_within_0.5_ball_radius": 0.7433070866141732,
+   "share_within_1_ball_radius": 0.8771653543307086
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.017773705784376266,
+   "p90_frac_person_h": 0.11517546692912385,
+   "median_ball_radii": 0.18103915518832642,
+   "p90_ball_radii": 0.8988714115564632,
+   "share_within_0.5_ball_radius": 0.8078512396694215,
+   "share_within_1_ball_radius": 0.910271546635183
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.013147375017418222,
+   "p90_frac_person_h": 0.07778853498585914,
+   "median_ball_radii": 0.1301963141799138,
+   "p90_ball_radii": 0.5952011909467242,
+   "share_within_0.5_ball_radius": 0.8776196346520229,
+   "share_within_1_ball_radius": 0.9431805446598678
+  }
+ },
+ "rtmpose_s_halpe26_256x192.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 32,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.008802615418613255,
+   "p90_frac_person_h": 0.043774055882909065,
+   "median_ball_radii": 0.08632067739422457,
+   "p90_ball_radii": 0.3424131397863422,
+   "share_within_0.5_ball_radius": 0.9346666666666666,
+   "share_within_1_ball_radius": 0.9653333333333334
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.010066175843793117,
+   "p90_frac_person_h": 0.06173840219129693,
+   "median_ball_radii": 0.10035950460551699,
+   "p90_ball_radii": 0.4723349833072762,
+   "share_within_0.5_ball_radius": 0.9072753209700428,
+   "share_within_1_ball_radius": 0.9586305278174037
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.014850494458735878,
+   "p90_frac_person_h": 0.07658247328777656,
+   "median_ball_radii": 0.15141027228345944,
+   "p90_ball_radii": 0.5776696463586337,
+   "share_within_0.5_ball_radius": 0.8725637181409296,
+   "share_within_1_ball_radius": 0.9460269865067467
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.018593196059238058,
+   "p90_frac_person_h": 0.10539148780874165,
+   "median_ball_radii": 0.18417449827789195,
+   "p90_ball_radii": 0.8074058212489664,
+   "share_within_0.5_ball_radius": 0.8078740157480315,
+   "share_within_1_ball_radius": 0.9204724409448819
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.012999528957074586,
+   "p90_frac_person_h": 0.08081645391593982,
+   "median_ball_radii": 0.13132657589647354,
+   "p90_ball_radii": 0.6011217471417728,
+   "share_within_0.5_ball_radius": 0.8692443919716647,
+   "share_within_1_ball_radius": 0.9433293978748524
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.010066175843793115,
+   "p90_frac_person_h": 0.05635409032140647,
+   "median_ball_radii": 0.09848284989260556,
+   "p90_ball_radii": 0.4332852140778168,
+   "share_within_0.5_ball_radius": 0.9165079009301804,
+   "share_within_1_ball_radius": 0.9635772722178639
+  }
+ },
+ "rtmpose_t_halpe26_256x192_fp16.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 56,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.012448778109357385,
+   "p90_frac_person_h": 0.07955572850104846,
+   "median_ball_radii": 0.11678159340263955,
+   "p90_ball_radii": 0.5335607456415646,
+   "share_within_0.5_ball_radius": 0.8933333333333333,
+   "share_within_1_ball_radius": 0.936
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.013147375017418222,
+   "p90_frac_person_h": 0.09459624766545374,
+   "median_ball_radii": 0.1347498869330158,
+   "p90_ball_radii": 0.6714255714118075,
+   "share_within_0.5_ball_radius": 0.8416547788873039,
+   "share_within_1_ball_radius": 0.9343794579172611
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.0220402650612029,
+   "p90_frac_person_h": 0.10696727377794896,
+   "median_ball_radii": 0.21067071427867984,
+   "p90_ball_radii": 0.7913943800762347,
+   "share_within_0.5_ball_radius": 0.800599700149925,
+   "share_within_1_ball_radius": 0.9220389805097451
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.02489755621871483,
+   "p90_frac_person_h": 0.15672611177445345,
+   "median_ball_radii": 0.24346574845254382,
+   "p90_ball_radii": 1.240194304210837,
+   "share_within_0.5_ball_radius": 0.7433070866141732,
+   "share_within_1_ball_radius": 0.8771653543307086
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.017773705784376266,
+   "p90_frac_person_h": 0.11483949937233055,
+   "median_ball_radii": 0.18087416663442,
+   "p90_ball_radii": 0.8957202204425521,
+   "share_within_0.5_ball_radius": 0.80814639905549,
+   "share_within_1_ball_radius": 0.91086186540732
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.013147375017418222,
+   "p90_frac_person_h": 0.07803344099849543,
+   "median_ball_radii": 0.13016740245931954,
+   "p90_ball_radii": 0.5940701502071887,
+   "share_within_0.5_ball_radius": 0.8776196346520229,
+   "share_within_1_ball_radius": 0.9434046845231424
+  }
+ },
+ "rtmpose_t_halpe26_256x192_int8.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 545,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.44977568227692766,
+   "p90_frac_person_h": 0.9161988022944302,
+   "median_ball_radii": 4.2119803631361545,
+   "p90_ball_radii": 8.558127934113715,
+   "share_within_0.5_ball_radius": 0.013333333333333334,
+   "share_within_1_ball_radius": 0.04
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.46228674755867055,
+   "p90_frac_person_h": 1.043173188542985,
+   "median_ball_radii": 4.746141394117927,
+   "p90_ball_radii": 8.580399442015077,
+   "share_within_0.5_ball_radius": 0.0,
+   "share_within_1_ball_radius": 0.021398002853067047
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.6196505603057105,
+   "p90_frac_person_h": 1.0490543755220214,
+   "median_ball_radii": 5.997512690962121,
+   "p90_ball_radii": 11.013069276496434,
+   "share_within_0.5_ball_radius": 0.0029985007496251873,
+   "share_within_1_ball_radius": 0.01199400299850075
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.6131818375904876,
+   "p90_frac_person_h": 1.407573529621797,
+   "median_ball_radii": 6.452905891042288,
+   "p90_ball_radii": 12.727008978949792,
+   "share_within_0.5_ball_radius": 0.0007874015748031496,
+   "share_within_1_ball_radius": 0.011023622047244094
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.531812033954882,
+   "p90_frac_person_h": 1.1285961435487246,
+   "median_ball_radii": 5.518466188574553,
+   "p90_ball_radii": 11.092985664933584,
+   "share_within_0.5_ball_radius": 0.0038370720188902006,
+   "share_within_1_ball_radius": 0.01977567886658796
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.49996995835653285,
+   "p90_frac_person_h": 1.065851335152631,
+   "median_ball_radii": 4.903741113119109,
+   "p90_ball_radii": 9.966473684945818,
+   "share_within_0.5_ball_radius": 0.010758713437184804,
+   "share_within_1_ball_radius": 0.037095147371960104
+  }
+ },
+ "rtmpose_s_halpe26_256x192_fp16.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 34,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.008802615418613255,
+   "p90_frac_person_h": 0.04420315004554365,
+   "median_ball_radii": 0.08519555780579595,
+   "p90_ball_radii": 0.3447483878357725,
+   "share_within_0.5_ball_radius": 0.9333333333333333,
+   "share_within_1_ball_radius": 0.964
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.010066175843793117,
+   "p90_frac_person_h": 0.06253984274143823,
+   "median_ball_radii": 0.10035950460551699,
+   "p90_ball_radii": 0.4723349833072762,
+   "share_within_0.5_ball_radius": 0.9044222539229672,
+   "share_within_1_ball_radius": 0.9572039942938659
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.014850494458735887,
+   "p90_frac_person_h": 0.07658247328777656,
+   "median_ball_radii": 0.15001391485294982,
+   "p90_ball_radii": 0.5844089498914278,
+   "share_within_0.5_ball_radius": 0.8695652173913043,
+   "share_within_1_ball_radius": 0.9475262368815592
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.018593196059238055,
+   "p90_frac_person_h": 0.10592771105008221,
+   "median_ball_radii": 0.1822698406814089,
+   "p90_ball_radii": 0.816739985913584,
+   "share_within_0.5_ball_radius": 0.8070866141732284,
+   "share_within_1_ball_radius": 0.9204724409448819
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.012908475064245173,
+   "p90_frac_person_h": 0.08143409054564686,
+   "median_ball_radii": 0.13171767595596748,
+   "p90_ball_radii": 0.6055261882060708,
+   "share_within_0.5_ball_radius": 0.8674734356552538,
+   "share_within_1_ball_radius": 0.943034238488784
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.010066175843793115,
+   "p90_frac_person_h": 0.056619352674820586,
+   "median_ball_radii": 0.09828192733690558,
+   "p90_ball_radii": 0.43323793392718235,
+   "share_within_0.5_ball_radius": 0.9156113414770817,
+   "share_within_1_ball_radius": 0.9634652022862266
+  }
+ },
+ "rtmpose_s_halpe26_256x192_int8.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 601,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.5561478424559939,
+   "p90_frac_person_h": 1.070056382845489,
+   "median_ball_radii": 5.2664304657511956,
+   "p90_ball_radii": 9.988428891979435,
+   "share_within_0.5_ball_radius": 0.005333333333333333,
+   "share_within_1_ball_radius": 0.014666666666666666
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.6428237036470796,
+   "p90_frac_person_h": 1.6788376828342444,
+   "median_ball_radii": 6.883474691904433,
+   "p90_ball_radii": 13.564080753756214,
+   "share_within_0.5_ball_radius": 0.0014265335235378032,
+   "share_within_1_ball_radius": 0.007132667617689016
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.6307781746626968,
+   "p90_frac_person_h": 1.4461959597963505,
+   "median_ball_radii": 6.555294822277057,
+   "p90_ball_radii": 11.778592332543672,
+   "share_within_0.5_ball_radius": 0.0014992503748125937,
+   "share_within_1_ball_radius": 0.004497751124437781
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.6341150182815445,
+   "p90_frac_person_h": 1.744512737045132,
+   "median_ball_radii": 6.7846168610046345,
+   "p90_ball_radii": 14.461926319035685,
+   "share_within_0.5_ball_radius": 0.0031496062992125984,
+   "share_within_1_ball_radius": 0.02283464566929134
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.6135511836904356,
+   "p90_frac_person_h": 1.525150865763962,
+   "median_ball_radii": 6.363105509823603,
+   "p90_ball_radii": 12.763576240769964,
+   "share_within_0.5_ball_radius": 0.0029515938606847697,
+   "share_within_1_ball_radius": 0.014167650531286895
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.5669321709753438,
+   "p90_frac_person_h": 1.4263583407150406,
+   "median_ball_radii": 5.955850978887129,
+   "p90_ball_radii": 11.713317583394343,
+   "share_within_0.5_ball_radius": 0.0057155665135044265,
+   "share_within_1_ball_radius": 0.02252605625910568
+  }
+ }
+}

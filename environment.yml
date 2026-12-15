@@ -1,0 +1,30 @@
+# Reproducible environment for juggle-cv.
+#   conda env create -f environment.yml
+#   conda activate football-cv
+#   pip install -e .            (already done by the last pip entry below)
+#   python scripts/download_models.py
+#
+# Versions are the ones the project was developed and tested with (Python
+# 3.11, WSL2 Ubuntu 22.04). onnxruntime-gpu pulls CUDA 12/13 runtime and cuDNN
+# wheels via its [cuda,cudnn] extra, so no system CUDA toolkit is needed; on a
+# machine without an NVIDIA GPU replace it with `onnxruntime==1.32.0`.
+# The `ffmpeg` CLI is only needed by the tests and the invariance script;
+# decoding and encoding use the FFmpeg libraries bundled with PyAV.
+name: football-cv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - opencv-python-headless==5.1.0.95
+      - av==18.1.1
+      - pillow==13.0.0
+      - pyyaml==6.0.5
+      - tqdm==4.70.1
+      - onnxruntime-gpu[cuda,cudnn]==1.32.0
+      - pytest==9.2.0
+      - ruff==0.17.7
+      - matplotlib==3.11.2
+      - -e .

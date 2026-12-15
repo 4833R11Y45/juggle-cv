@@ -1,0 +1,281 @@
+{
+ "_doc": "Human review decisions applied to proposals.json by build_labels.py. Frame keys are indices into frames_index.json. Default for every frame not listed: proposal c0 is the ball, box accepted as is. 'choose': which proposal is the juggled ball. 'none': no visible ball. 'box': box added or replaced by hand (x1,y1,x2,y2 source px), 'src' says where it came from. 'ignore': regions where neither a hit nor a miss counts (ambiguous slivers, a ball hidden behind a foot, static spare balls on the floor). 'tags': conditions judged by eye.",
+ "choose": {
+  "388": 1,
+  "389": 1,
+  "408": 1,
+  "430": 1,
+  "376": 1
+ },
+ "none": [
+  91,
+  105,
+  106,
+  138,
+  144,
+  145,
+  146,
+  147,
+  148,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  178,
+  180,
+  262,
+  263,
+  264,
+  265,
+  266,
+  267,
+  268,
+  269,
+  275,
+  287,
+  294,
+  311,
+  346,
+  347,
+  359,
+  360,
+  363
+ ],
+ "box": {
+  "289": {
+   "box": [
+    1167,
+    190,
+    1521,
+    528
+   ],
+   "src": "roi_propose (YOLOX-L 0.08) + hand trim"
+  },
+  "295": {
+   "box": [
+    1082,
+    120,
+    1455,
+    472
+   ],
+   "src": "roi_propose (YOLOX-L 0.06) + hand trim"
+  },
+  "259": {
+   "box": [
+    910,
+    977,
+    1254,
+    1080
+   ],
+   "src": "roi_propose (YOLOX-L 0.42) + hand trim"
+  },
+  "261": {
+   "box": [
+    1195,
+    0,
+    1445,
+    62
+   ],
+   "src": "roi_propose (YOLOX-L 0.02) + hand trim"
+  },
+  "256": {
+   "box": [
+    795,
+    1042,
+    980,
+    1080
+   ],
+   "src": "roi_propose (YOLOX-L 0.04) + hand trim"
+  },
+  "379": {
+   "box": [
+    804,
+    646,
+    883,
+    727
+   ],
+   "src": "roi_propose (YOLOX-L 0.004)"
+  },
+  "384": {
+   "box": [
+    762,
+    706,
+    825,
+    761
+   ],
+   "src": "roi_propose (YOLOX-L 0.17)"
+  },
+  "402": {
+   "box": [
+    876,
+    683,
+    957,
+    768
+   ],
+   "src": "roi_propose (YOLOX-L 0.48)"
+  },
+  "403": {
+   "box": [
+    805,
+    607,
+    892,
+    697
+   ],
+   "src": "roi_propose (YOLOX-L 0.18) + hand trim"
+  },
+  "435": {
+   "box": [
+    809,
+    723,
+    907,
+    884
+   ],
+   "src": "roi_propose (YOLOX-L 0.54)"
+  },
+  "437": {
+   "box": [
+    790,
+    606,
+    873,
+    763
+   ],
+   "src": "roi_propose (YOLOX-L 0.06)"
+  },
+  "46": {
+   "box": [
+    1040,
+    1045,
+    1215,
+    1080
+   ],
+   "src": "hand (grid view)"
+  },
+  "316": {
+   "box": [
+    0,
+    290,
+    390,
+    745
+   ],
+   "src": "proposal c0, bottom edge moved up by hand (box included the hand)"
+  }
+ },
+ "none_but_ignore": {
+  "114": [
+   [
+    960,
+    880,
+    1110,
+    1085
+   ]
+  ],
+  "139": [
+   [
+    0,
+    0,
+    125,
+    140
+   ]
+  ],
+  "181": [
+   [
+    540,
+    1900,
+    800,
+    1920
+   ]
+  ],
+  "234": [
+   [
+    840,
+    650,
+    1260,
+    960
+   ]
+  ],
+  "354": [
+   [
+    690,
+    0,
+    790,
+    110
+   ]
+  ],
+  "355": [
+   [
+    690,
+    0,
+    790,
+    160
+   ]
+  ]
+ },
+ "ignore_static_balls": {
+  "_doc": "Spare dark balls lying on the floor. 43511: camera static, one ball at the same place in every frame. 43513: camera moves; boxes taken from proposals judged by eye to be a dark floor ball.",
+  "clip_43511_all_frames": [
+   697,
+   647,
+   741,
+   701
+  ],
+  "43513_from_proposals": {
+   "418": [
+    1
+   ],
+   "420": [
+    1
+   ],
+   "422": [
+    1
+   ],
+   "426": [
+    1,
+    2
+   ],
+   "427": [
+    1
+   ],
+   "428": [
+    1
+   ],
+   "430": [
+    0
+   ],
+   "432": [
+    1
+   ],
+   "433": [
+    1
+   ],
+   "443": [
+    1
+   ],
+   "448": [
+    1,
+    2
+   ],
+   "449": [
+    1
+   ],
+   "450": [
+    1,
+    2
+   ],
+   "452": [
+    1
+   ],
+   "459": [
+    1
+   ]
+  }
+ }
+}

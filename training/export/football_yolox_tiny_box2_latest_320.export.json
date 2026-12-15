@@ -1,0 +1,20 @@
+{
+ "onnx": "training/export/football_yolox_tiny_box2_latest_320.onnx",
+ "opset": 17,
+ "input": [
+  1,
+  3,
+  320,
+  320
+ ],
+ "output_shape": [
+  1,
+  2100,
+  7
+ ],
+ "check_images": 20,
+ "max_abs_diff_raw_box": 4.042685031890869e-05,
+ "max_abs_diff_score": 6.288290023803711e-06,
+ "ckpt": "$DATA_DIR/ckpt/football_yolox_tiny_box2_latest.pth",
+ "exp": "training/yolox_exps/football_yolox_tiny.py"
+}

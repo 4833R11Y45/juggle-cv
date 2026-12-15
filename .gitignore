@@ -1,0 +1,47 @@
+# Data and generated artefacts
+# Source clips, including Raw_video/holdout/
+Raw_video/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+# Model binaries are release assets, not repository files (see README,
+# "Install and run", and scripts/download_models.py for names and SHA-256)
+models/
+outputs/
+*.onnx
+*.ort
+*.npz
+*.zip
+
+# Training: datasets, checkpoints, logs and bulky raw results stay local
+training/logs/
+training/export/*.onnx
+training/export/ort/
+training/results/**/*_dets.json
+*.pth
+*.pt
+*.ckpt
+*.tar
+*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

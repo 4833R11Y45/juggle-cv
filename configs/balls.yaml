@@ -1,0 +1,22 @@
+# Optional ball registry. Select an entry with `juggle-cv analyze VIDEO --ball NAME`
+# or pass `--ball-diameter METRES`. Without either, the built-in size 5 default
+# (identical to the `size5` entry below) is used. Nothing is inferred from file names.
+#
+# Size 5 values: FIFA Quality Programme for Footballs testing manual (Feb 2018),
+# requirements table, outdoor size 5: circumference 68.5-69.5 cm (FIFA Quality Pro),
+# 68.0-70.0 cm (other marks). Diameter = circumference / pi.
+#   https://digitalhub.fifa.com/m/4e93a32cd03542cf/original/testing-manual-fifa-quality-programme-for-footballs-2018.pdf
+
+balls:
+  size5:
+    description: "Size 5 football, FIFA Quality Programme outdoor range (68.0-70.0 cm)"
+    circumference_m: 0.690
+    circumference_min_m: 0.680
+    circumference_max_m: 0.700
+  size5_quality_pro:
+    description: "Size 5 football, FIFA Quality Pro range (68.5-69.5 cm)"
+    circumference_m: 0.690
+    circumference_min_m: 0.685
+    circumference_max_m: 0.695
+  # Add other balls from a cited source, for example:
+  # my_ball: {description: "...", diameter_m: 0.21, diameter_min_m: 0.208, diameter_max_m: 0.212}

@@ -1,0 +1,118 @@
+{
+ "rtmpose_t_halpe26_256x192_int8_fphead.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 487,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.45010024119864145,
+   "p90_frac_person_h": 0.9481466927898656,
+   "median_ball_radii": 4.25068893942778,
+   "p90_ball_radii": 8.47287155650368,
+   "share_within_0.5_ball_radius": 0.012,
+   "share_within_1_ball_radius": 0.04666666666666667
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.47635306788572895,
+   "p90_frac_person_h": 1.0971235957745316,
+   "median_ball_radii": 5.152612061326478,
+   "p90_ball_radii": 9.183762406139566,
+   "share_within_0.5_ball_radius": 0.0014265335235378032,
+   "share_within_1_ball_radius": 0.015691868758915834
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.5708829499462162,
+   "p90_frac_person_h": 1.0427920554768322,
+   "median_ball_radii": 5.5913218818507735,
+   "p90_ball_radii": 10.9722462861029,
+   "share_within_0.5_ball_radius": 0.0029985007496251873,
+   "share_within_1_ball_radius": 0.010494752623688156
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.5934548498229415,
+   "p90_frac_person_h": 1.4582678433492495,
+   "median_ball_radii": 6.382231739485937,
+   "p90_ball_radii": 12.26587799450281,
+   "share_within_0.5_ball_radius": 0.0007874015748031496,
+   "share_within_1_ball_radius": 0.011023622047244094
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.5252258723153905,
+   "p90_frac_person_h": 1.1424793716555108,
+   "median_ball_radii": 5.548285539365803,
+   "p90_ball_radii": 10.935222792999577,
+   "share_within_0.5_ball_radius": 0.0038370720188902006,
+   "share_within_1_ball_radius": 0.01977567886658796
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.5069619244260778,
+   "p90_frac_person_h": 1.0930300751929583,
+   "median_ball_radii": 5.082215925846086,
+   "p90_ball_radii": 10.052389612852277,
+   "share_within_0.5_ball_radius": 0.010646643505547462,
+   "share_within_1_ball_radius": 0.03731928723523479
+  }
+ },
+ "rtmpose_s_halpe26_256x192_int8_fphead.onnx": {
+  "frames": 460,
+  "feet_left_right_swaps": 590,
+  "knees": {
+   "n": 809,
+   "median_frac_person_h": 0.5352545486566643,
+   "p90_frac_person_h": 1.1119474585260232,
+   "median_ball_radii": 5.075002887395975,
+   "p90_ball_radii": 9.550667528603759,
+   "share_within_0.5_ball_radius": 0.004,
+   "share_within_1_ball_radius": 0.016
+  },
+  "ankles": {
+   "n": 730,
+   "median_frac_person_h": 0.6339220570256534,
+   "p90_frac_person_h": 1.6512030682254444,
+   "median_ball_radii": 6.79554400699652,
+   "p90_ball_radii": 13.50560809554705,
+   "share_within_0.5_ball_radius": 0.0028530670470756064,
+   "share_within_1_ball_radius": 0.005706134094151213
+  },
+  "heels": {
+   "n": 690,
+   "median_frac_person_h": 0.6170771943748952,
+   "p90_frac_person_h": 1.4090614295189887,
+   "median_ball_radii": 6.237835669392974,
+   "p90_ball_radii": 11.805517146375744,
+   "share_within_0.5_ball_radius": 0.0014992503748125937,
+   "share_within_1_ball_radius": 0.005997001499250375
+  },
+  "toes": {
+   "n": 1318,
+   "median_frac_person_h": 0.62145898817129,
+   "p90_frac_person_h": 1.7506001051079791,
+   "median_ball_radii": 6.591951456223605,
+   "p90_ball_radii": 14.212016796044244,
+   "share_within_0.5_ball_radius": 0.0015748031496062992,
+   "share_within_1_ball_radius": 0.02047244094488189
+  },
+  "feet_and_knees": {
+   "n": 3547,
+   "median_frac_person_h": 0.5999405036673836,
+   "p90_frac_person_h": 1.516383525795614,
+   "median_ball_radii": 6.196162220017628,
+   "p90_ball_radii": 12.554403598796984,
+   "share_within_0.5_ball_radius": 0.0023612750885478157,
+   "share_within_1_ball_radius": 0.01357733175914994
+  },
+  "all": {
+   "n": 9817,
+   "median_frac_person_h": 0.5662483784566067,
+   "p90_frac_person_h": 1.4321000707759006,
+   "median_ball_radii": 5.9279324886315425,
+   "p90_ball_radii": 11.717856651763043,
+   "share_within_0.5_ball_radius": 0.0067241958982405025,
+   "share_within_1_ball_radius": 0.024767454891852517
+  }
+ }
+}

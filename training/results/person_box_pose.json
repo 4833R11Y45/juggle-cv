@@ -1,0 +1,234 @@
+{
+ "coco_yolox_s_640": {
+  "n": 460,
+  "no_box": 0,
+  "ref_no_box": 0,
+  "same_person_iou>0.5": 454,
+  "hips": {
+   "n": 893,
+   "median_frac_h": 0.0031,
+   "p90_frac_h": 0.014,
+   "median_ball_radii": 0.03,
+   "p90_ball_radii": 0.111,
+   "share_over_1_radius": 0.005
+  },
+  "knees": {
+   "n": 807,
+   "median_frac_h": 0.0032,
+   "p90_frac_h": 0.0122,
+   "median_ball_radii": 0.032,
+   "p90_ball_radii": 0.103,
+   "share_over_1_radius": 0.005
+  },
+  "ankles": {
+   "n": 731,
+   "median_frac_h": 0.0036,
+   "p90_frac_h": 0.0233,
+   "median_ball_radii": 0.038,
+   "p90_ball_radii": 0.152,
+   "share_over_1_radius": 0.011
+  },
+  "heels": {
+   "n": 689,
+   "median_frac_h": 0.0049,
+   "p90_frac_h": 0.0293,
+   "median_ball_radii": 0.049,
+   "p90_ball_radii": 0.204,
+   "share_over_1_radius": 0.009
+  },
+  "toes": {
+   "n": 1312,
+   "median_frac_h": 0.0058,
+   "p90_frac_h": 0.0428,
+   "median_ball_radii": 0.062,
+   "p90_ball_radii": 0.303,
+   "share_over_1_radius": 0.021
+  },
+  "per_clip_p90_ball_radii": {
+   "mixkit-juggling-the-ball-42541-full-hd": 0.12,
+   "mixkit-practicing-ball-juggling-on-a-soccer-field-42524-full-hd": 0.06,
+   "mixkit-soccer-player-juggling-the-ball-with-great-skill-43490-full-hd": 0.13,
+   "mixkit-talented-soccer-player-juggling-the-ball-42540-full-hd": 0.06,
+   "mixkit-very-experienced-soccer-player-skillfully-juggling-the-ball-43487-full-hd": 0.1,
+   "mixkit-42537-woman-white-top-concrete-wall": 0.06,
+   "mixkit-42544-seated-freestyle-white-tee-turf": 0.28,
+   "mixkit-43501-garage-seated-freestyle-green-shirt": 0.43,
+   "mixkit-43511-garage-wide-shot-dark-shirt": 0.26,
+   "mixkit-43513-garage-red-shirt-fullbody": 0.09
+  }
+ },
+ "football_yolox_s_box1_latest_640": {
+  "n": 460,
+  "no_box": 27,
+  "ref_no_box": 0,
+  "same_person_iou>0.5": 423,
+  "hips": {
+   "n": 844,
+   "median_frac_h": 0.0034,
+   "p90_frac_h": 0.019,
+   "median_ball_radii": 0.034,
+   "p90_ball_radii": 0.132,
+   "share_over_1_radius": 0.005
+  },
+  "knees": {
+   "n": 761,
+   "median_frac_h": 0.0037,
+   "p90_frac_h": 0.0153,
+   "median_ball_radii": 0.038,
+   "p90_ball_radii": 0.113,
+   "share_over_1_radius": 0.013
+  },
+  "ankles": {
+   "n": 689,
+   "median_frac_h": 0.0038,
+   "p90_frac_h": 0.0332,
+   "median_ball_radii": 0.042,
+   "p90_ball_radii": 0.205,
+   "share_over_1_radius": 0.035
+  },
+  "heels": {
+   "n": 651,
+   "median_frac_h": 0.0047,
+   "p90_frac_h": 0.0407,
+   "median_ball_radii": 0.053,
+   "p90_ball_radii": 0.258,
+   "share_over_1_radius": 0.033
+  },
+  "toes": {
+   "n": 1230,
+   "median_frac_h": 0.0063,
+   "p90_frac_h": 0.0662,
+   "median_ball_radii": 0.069,
+   "p90_ball_radii": 0.428,
+   "share_over_1_radius": 0.047
+  },
+  "per_clip_p90_ball_radii": {
+   "mixkit-juggling-the-ball-42541-full-hd": 0.11,
+   "mixkit-practicing-ball-juggling-on-a-soccer-field-42524-full-hd": 0.07,
+   "mixkit-soccer-player-juggling-the-ball-with-great-skill-43490-full-hd": 0.13,
+   "mixkit-talented-soccer-player-juggling-the-ball-42540-full-hd": 0.06,
+   "mixkit-very-experienced-soccer-player-skillfully-juggling-the-ball-43487-full-hd": 0.11,
+   "mixkit-42537-woman-white-top-concrete-wall": 0.09,
+   "mixkit-42544-seated-freestyle-white-tee-turf": 1.33,
+   "mixkit-43501-garage-seated-freestyle-green-shirt": 0.63,
+   "mixkit-43511-garage-wide-shot-dark-shirt": 0.28,
+   "mixkit-43513-garage-red-shirt-fullbody": 0.09
+  }
+ },
+ "football_yolox_tiny_box1_latest_416": {
+  "n": 460,
+  "no_box": 30,
+  "ref_no_box": 0,
+  "same_person_iou>0.5": 420,
+  "hips": {
+   "n": 838,
+   "median_frac_h": 0.0036,
+   "p90_frac_h": 0.0186,
+   "median_ball_radii": 0.036,
+   "p90_ball_radii": 0.137,
+   "share_over_1_radius": 0.011
+  },
+  "knees": {
+   "n": 753,
+   "median_frac_h": 0.0038,
+   "p90_frac_h": 0.0155,
+   "median_ball_radii": 0.037,
+   "p90_ball_radii": 0.127,
+   "share_over_1_radius": 0.013
+  },
+  "ankles": {
+   "n": 680,
+   "median_frac_h": 0.0037,
+   "p90_frac_h": 0.0253,
+   "median_ball_radii": 0.04,
+   "p90_ball_radii": 0.163,
+   "share_over_1_radius": 0.028
+  },
+  "heels": {
+   "n": 641,
+   "median_frac_h": 0.0047,
+   "p90_frac_h": 0.0377,
+   "median_ball_radii": 0.052,
+   "p90_ball_radii": 0.223,
+   "share_over_1_radius": 0.021
+  },
+  "toes": {
+   "n": 1211,
+   "median_frac_h": 0.0069,
+   "p90_frac_h": 0.055,
+   "median_ball_radii": 0.072,
+   "p90_ball_radii": 0.401,
+   "share_over_1_radius": 0.035
+  },
+  "per_clip_p90_ball_radii": {
+   "mixkit-juggling-the-ball-42541-full-hd": 0.11,
+   "mixkit-practicing-ball-juggling-on-a-soccer-field-42524-full-hd": 0.08,
+   "mixkit-soccer-player-juggling-the-ball-with-great-skill-43490-full-hd": 0.13,
+   "mixkit-talented-soccer-player-juggling-the-ball-42540-full-hd": 0.05,
+   "mixkit-very-experienced-soccer-player-skillfully-juggling-the-ball-43487-full-hd": 0.12,
+   "mixkit-42537-woman-white-top-concrete-wall": 0.07,
+   "mixkit-42544-seated-freestyle-white-tee-turf": 0.49,
+   "mixkit-43501-garage-seated-freestyle-green-shirt": 0.52,
+   "mixkit-43511-garage-wide-shot-dark-shirt": 0.69,
+   "mixkit-43513-garage-red-shirt-fullbody": 0.11
+  }
+ },
+ "football_yolox_nano_box1_latest_416": {
+  "n": 460,
+  "no_box": 46,
+  "ref_no_box": 0,
+  "same_person_iou>0.5": 408,
+  "hips": {
+   "n": 817,
+   "median_frac_h": 0.0036,
+   "p90_frac_h": 0.0172,
+   "median_ball_radii": 0.035,
+   "p90_ball_radii": 0.129,
+   "share_over_1_radius": 0.014
+  },
+  "knees": {
+   "n": 724,
+   "median_frac_h": 0.0038,
+   "p90_frac_h": 0.0141,
+   "median_ball_radii": 0.037,
+   "p90_ball_radii": 0.116,
+   "share_over_1_radius": 0.015
+  },
+  "ankles": {
+   "n": 651,
+   "median_frac_h": 0.004,
+   "p90_frac_h": 0.0226,
+   "median_ball_radii": 0.041,
+   "p90_ball_radii": 0.183,
+   "share_over_1_radius": 0.019
+  },
+  "heels": {
+   "n": 618,
+   "median_frac_h": 0.0057,
+   "p90_frac_h": 0.0303,
+   "median_ball_radii": 0.06,
+   "p90_ball_radii": 0.241,
+   "share_over_1_radius": 0.018
+  },
+  "toes": {
+   "n": 1163,
+   "median_frac_h": 0.0071,
+   "p90_frac_h": 0.0495,
+   "median_ball_radii": 0.071,
+   "p90_ball_radii": 0.364,
+   "share_over_1_radius": 0.034
+  },
+  "per_clip_p90_ball_radii": {
+   "mixkit-juggling-the-ball-42541-full-hd": 0.09,
+   "mixkit-practicing-ball-juggling-on-a-soccer-field-42524-full-hd": 0.09,
+   "mixkit-soccer-player-juggling-the-ball-with-great-skill-43490-full-hd": 0.16,
+   "mixkit-talented-soccer-player-juggling-the-ball-42540-full-hd": 0.08,
+   "mixkit-very-experienced-soccer-player-skillfully-juggling-the-ball-43487-full-hd": 0.12,
+   "mixkit-42537-woman-white-top-concrete-wall": 0.08,
+   "mixkit-42544-seated-freestyle-white-tee-turf": 0.32,
+   "mixkit-43501-garage-seated-freestyle-green-shirt": 0.66,
+   "mixkit-43511-garage-wide-shot-dark-shirt": 0.78,
+   "mixkit-43513-garage-red-shirt-fullbody": 0.1
+  }
+ }
+}

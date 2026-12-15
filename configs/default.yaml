@@ -1,0 +1,172 @@
+# Default configuration (generated from juggle_cv/config.py; the code holds the
+# same defaults, so this file is documentation and a template for overrides).
+# Pass a file with only the keys you want to change:  juggle-cv analyze V --config my.yaml
+# Units: distances in ball diameters/radii or fractions of the frame, durations in
+# seconds of video time. No value is in frames, and no value is tuned per video.
+models:
+  model_dir: models
+  profile: pretrained
+  detector: yolox_m
+  pose: rtmpose_m_halpe26_256x192
+  device: auto
+  threads: 0
+  detector_classes:
+    person: 0
+    ball: 32
+  person_detector: ''
+  person_detector_classes: {}
+  diameter_bias_rel: 0.0
+detection:
+  person_score: 0.35
+  ball_score: 0.15
+  acquire_score: 0.3
+  nms_iou: 0.45
+  max_persons_for_pose: 2
+  roi_enabled: true
+  roi_size_in_diameters: 5.0
+  roi_min_frac: 0.12
+  roi_ball_score: 0.1
+  small_ball_input_px: 24.0
+  tiled_search_interval_s: 0.25
+  tile_scale: 1.5
+  border_touch_frac: 0.02
+person:
+  propagate: false
+  redetect_interval_s: 1.0
+  kp_min_score: 0.3
+  min_keypoints: 8
+  box_pad_frac: 0.1
+  max_size_change: 0.4
+  min_inside_frac: 0.5
+tracking:
+  gate_base_diameters: 1.0
+  gate_velocity_diameters_per_s: 40.0
+  max_size_ratio: 1.8
+  max_missed_s: 0.35
+  reacquire_max_dist_person_heights: 1.5
+  process_noise_diameters: 60.0
+  measurement_noise_diameters: 0.08
+camera:
+  enabled: true
+  work_width: 640
+  min_background_frac: 0.25
+  max_features: 400
+  min_inliers: 25
+  ball_mask_pad: 0.25
+  feature_quality: 0.01
+  feature_min_distance_px: 8
+  lk_window_px: 21
+  lk_pyramid_levels: 3
+  ransac_reproj_px: 1.5
+  significant_shift_frac: 0.05
+  significant_zoom: 0.05
+physics:
+  min_arc_points: 5
+  seed_points: 4
+  seed_min_duration_s: 0.05
+  inlier_tol_diameters: 0.22
+  max_outlier_run_s: 0.09
+  refine_window_s: 0.12
+  max_gap_s: 0.6
+  merge_tol_diameters: 0.25
+  min_rel_gravity: 0.02
+  max_rel_gravity: 1.6
+  touch_meet_tol_diameters: 0.8
+  touch_search_margin_s: 0.08
+  max_touch_gap_s: 0.7
+  stall_speed_diameters_per_s: 1.2
+  stall_min_duration_s: 0.25
+  short_arc_rms_factor: 2.5
+  max_sideways_curvature_ratio: 0.5
+  orientation_min_bend_diameters: 0.2
+  up_check_window_s: 0.3
+  up_check_rms_diameters: 0.05
+  up_check_min_bend_diameters: 0.2
+  up_check_min_down_frac: 0.5
+  up_check_min_windows: 5
+  prediction_step_s: 0.02
+  prediction_bins_s:
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  apex_fraction: 0.4
+  max_size_variation: 0.15
+  slowmo_consistency_tol: 0.2
+  slowmo_flag_k: 1.15
+  slowmo_min_arcs: 4
+  diameter_resolution_px: 1.0
+  small_ball_max_rel_error: 0.05
+  min_samples_per_flight: 8
+attribution:
+  keypoint_min_score: 0.35
+  max_gap_radii: 1.6
+  half_thickness_radii:
+    foot: 0.35
+    shin: 0.45
+    thigh: 0.65
+    head: 0.0
+    chest: 0.0
+    shoulder: 0.5
+    arm: 0.4
+  ground_tol_radii: 0.6
+  ground_below_feet_max_radii: 1.0
+  foot_contact_gap_radii: 0.3
+  max_extrapolation_diameters: 1.5
+  ground_window_s: 0.5
+  wrong_side_penalty: 0.6
+  overlap_tiebreak: 0.1
+  border_margin_radii: 1.0
+  head_radius_radii: 0.85
+  motion_window_s: 0.1
+  planted_speed_diameters_per_s: 1.0
+  planted_penalty_radii: 0.8
+  planted_lower_radii: 0.3
+  planted_speed_ratio: 3.0
+  profile_hip_frac: 0.15
+  leg_separation_radii: 0.5
+  side_min_margin_radii: 0.2
+scope:
+  enabled: true
+  carry_gap_radii: 0.5
+  carry_speed_diameters_per_s: 3.0
+  carry_min_s: 0.3
+  carry_apex_factor: 2.0
+  carry_max_hole_s: 0.09
+  carry_boundary_tol_s: 0.09
+  posture_ankle_min_score: 0.5
+  posture_edge_band_frac: 0.08
+  posture_min_leg_ratio: 0.9
+  posture_max_tilt_deg: 55.0
+  posture_window_s: 1.0
+  posture_min_decided_frac: 0.3
+  posture_min_duration_s: 1.0
+  posture_max_hole_s: 0.25
+  low_point_prominence_diameters: 0.3
+  low_point_max_gap_s: 0.2
+  unexplained_min_s: 0.3
+  unexplained_max_hole_s: 0.09
+  status_partial_frac: 0.2
+  status_out_frac: 0.5
+  crowd_person_min_height_frac: 0.5
+  crowd_person_near_heights: 0.5
+  crowd_ball_max_speed_d_per_s: 60.0
+  crowd_window_s: 1.0
+  crowd_min_duration_s: 1.0
+overlay:
+  trail_seconds: 0.4
+  touch_flash_seconds: 0.35
+  arc_mode: causal
+  bone_window_s: 1.0
+  bone_jump_factor: 1.6
+  person_box_margin: 0.1
+  edge_margin_frac: 0.02
+  leg_edge_band_frac: 0.08
+  leg_collinear_deg: 12.0
+  prediction_min_span_s: 0.12
+  prediction_fade_in_s: 0.1
+  font_path: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+  font_bold_path: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+  crf: 18
+  preset: medium
+ball_registry: configs/balls.yaml

@@ -1,0 +1,116 @@
+# Model profiles: `juggle-cv analyze VIDEO --profile NAME`.
+#
+# A profile sets any configuration keys (same sections as default.yaml).
+# Model files are ONNX stems in the models folder (scripts/download_models.py
+# fetches them and checks their SHA-256 pins). Class indices come from each
+# model's card (training/export/MODEL_CARD.md for the fine-tuned detectors);
+# the input size is read from the ONNX file, and the ROI and tiled passes
+# scale with it. Score thresholds are per profile because each detector has
+# its own score calibration (the fine-tuned models keep the COCO thresholds,
+# as their model card recommends).
+profiles:
+  # The original pipeline: COCO-80 YOLOX-M and RTMPose-m (Halpe-26). These
+  # values equal the built-in configuration defaults (load_config() without a
+  # profile), and its cache keeps the original file name.
+  pretrained:
+    models:
+      detector: yolox_m
+      pose: rtmpose_m_halpe26_256x192
+      device: auto
+      threads: 0
+      detector_classes: {person: 0, ball: 32}
+    detection:
+      person_score: 0.35
+      ball_score: 0.15
+      acquire_score: 0.30
+      roi_ball_score: 0.10
+      max_persons_for_pose: 2
+
+  # The command-line default. Fine-tuned 2-class YOLOX-S (640, fp16 weights)
+  # for the ball every frame; the pretrained COCO YOLOX-M for the person on
+  # the 1 s re-detect cadence, with the person box propagated from the
+  # keypoints in between (the fine-tuned person class misses truncated
+  # bodies); RTMPose-m. GPU if available.
+  accurate:
+    models:
+      detector: football_yolox_s_box2_latest_640_fp16
+      detector_classes: {person: 0, ball: 1}
+      person_detector: yolox_m
+      person_detector_classes: {person: 0, ball: 32}
+      pose: rtmpose_m_halpe26_256x192
+      device: auto
+      threads: 0
+      diameter_bias_rel: 0.029  # model card: median +2.9 % against hand readings
+    detection:
+      person_score: 0.35
+      ball_score: 0.15
+      acquire_score: 0.30
+      roi_ball_score: 0.10
+      max_persons_for_pose: 2
+    person:
+      propagate: true
+      redetect_interval_s: 1.0
+
+  # Fine-tuned YOLOX-S as the only detector (ball and person), RTMPose-m.
+  finetuned_s:
+    models:
+      detector: football_yolox_s_box2_latest_640_fp16
+      pose: rtmpose_m_halpe26_256x192
+      device: auto
+      threads: 0
+      detector_classes: {person: 0, ball: 1}
+      diameter_bias_rel: 0.029
+    detection:
+      person_score: 0.35
+      ball_score: 0.15
+      acquire_score: 0.30
+      roi_ball_score: 0.10
+      max_persons_for_pose: 2
+
+  # Phone-class CPU: fine-tuned YOLOX-Tiny at 416, INT8 (5.5 MB), and
+  # RTMPose-s (fp32; INT8 pose is broken). Pose on one person only, camera
+  # motion at 320 px. `--threads N` sets the thread count.
+  mobile:
+    models:
+      detector: football_yolox_tiny_box2_latest_416_int8
+      pose: rtmpose_s_halpe26_256x192
+      device: cpu
+      threads: 4
+      detector_classes: {person: 0, ball: 1}
+      diameter_bias_rel: 0.016  # model card: median +1.6 % against hand readings
+    detection:
+      person_score: 0.35
+      ball_score: 0.15
+      acquire_score: 0.30
+      roi_ball_score: 0.10
+      max_persons_for_pose: 1
+    camera:
+      work_width: 320
+      max_features: 200
+
+  # As `mobile`, but the person comes from the pretrained COCO YOLOX-Tiny,
+  # run only on the re-detect cadence (1 s, or when the pose collapses);
+  # between detections the person box is propagated from the keypoints
+  # (`person` section). The fine-tuned detector looks for the ball only.
+  mobile_split:
+    models:
+      detector: football_yolox_tiny_box2_latest_416_int8
+      detector_classes: {person: 0, ball: 1}
+      person_detector: yolox_tiny
+      person_detector_classes: {person: 0, ball: 32}
+      pose: rtmpose_s_halpe26_256x192
+      device: cpu
+      threads: 4
+      diameter_bias_rel: 0.016
+    detection:
+      person_score: 0.35
+      ball_score: 0.15
+      acquire_score: 0.30
+      roi_ball_score: 0.10
+      max_persons_for_pose: 1
+    camera:
+      work_width: 320
+      max_features: 200
+    person:
+      propagate: true
+      redetect_interval_s: 1.0

@@ -1,0 +1,15 @@
+{
+ "int8": {
+  "path": "training/export/football_yolox_tiny_box2_latest_320_int8_fphead.onnx",
+  "calib_images": 300,
+  "calib_files_sample": [
+   "$DATA_DIR/yolox_ds/train/oi_train__e3245e32062e0cd6.jpg",
+   "$DATA_DIR/yolox_ds/train/oi_train__fc223710bdd7458e.jpg",
+   "$DATA_DIR/yolox_ds/train/oi_train__084b2b788d5252fd.jpg",
+   "$DATA_DIR/yolox_ds/train/oi_train__92a7216cdfbc89db.jpg",
+   "$DATA_DIR/yolox_ds/train/b2b_train_club_match__club_02_00001652.jpg"
+  ],
+  "excluded_nodes": 23,
+  "method": "minmax"
+ }
+}
