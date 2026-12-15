@@ -22,7 +22,7 @@ class Exp(FootballExp):
     def get_model(self, sublinear=False):
         # as exps/default/yolox_nano.py (depthwise convolutions)
         import torch.nn as nn
-        from yolox.models import YOLOX, YOLOPAFPN, YOLOXHead
+        from yolox.models import YOLOPAFPN, YOLOX, YOLOXHead
 
         def init_yolo(M):
             for m in M.modules():

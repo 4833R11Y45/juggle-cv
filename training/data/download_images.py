@@ -62,7 +62,7 @@ def openimages() -> None:
         recs = json.loads((base / f"openimages_{split}.json").read_text())
         recs = [r for r in recs if not r["rotation"]]
         with ThreadPoolExecutor(32) as ex:
-            ok = list(ex.map(lambda r: fetch(r["url"], base / "images" / split / f"{r['id']}.jpg"), recs))
+            ok = list(ex.map(lambda r, split=split: fetch(r["url"], base / "images" / split / f"{r['id']}.jpg"), recs))
         kept = [r for r, o in zip(recs, ok) if o]
         (base / f"openimages_{split}_downloaded.json").write_text(json.dumps(kept))
         print(split, "requested", len(recs), "downloaded", len(kept))

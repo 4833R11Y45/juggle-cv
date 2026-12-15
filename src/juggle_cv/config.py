@@ -220,7 +220,7 @@ class AttributionConfig:
     # contact (ball diameters per second, over +-motion_window_s) while the
     # other ankle moves faster and is higher is the standing leg, which often overlaps the
     # ball in 2D without touching it. Its cost gets planted_penalty_radii.
-    # Heuristics, checked against hand-labelled sides (README).
+    # Heuristics, checked against hand-labelled sides (docs/EVALUATION.md).
     motion_window_s: float = 0.1
     planted_speed_diameters_per_s: float = 1.0
     planted_penalty_radii: float = 0.8
@@ -234,7 +234,7 @@ class AttributionConfig:
     leg_separation_radii: float = 0.5
     # Stability: the other leg's best part must cost at least this much more
     # (ball radii) than the winner, else the side is not reported. Set from the
-    # spread of this margin across re-encoded copies of the same clip (README).
+    # spread of this margin across re-encoded copies of the same clip (docs/EVALUATION.md).
     side_min_margin_radii: float = 0.2
 
 

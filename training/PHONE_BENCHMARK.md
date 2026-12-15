@@ -64,7 +64,7 @@ These come from ORT tooling on x86: `check_onnx_model_mobile_usability` and `con
 | FT S 640 fp16 | 457/459 (3) | 457/459 | same Resize issue |
 | RTMPose-t (batch fixed to 1) | 157/165 (9) | 156/165 | HardSigmoid and ReduceSum not supported by NNAPI; 9 partitions, so the checker recommends the CPU EP |
 
-- **ORT format:** tiny 416 fp32, tiny 416 int8 and RTMPose-t were converted to `.ort` with the ARM target and runtime optimisation (`export/ort/`, plus `required_operators.with_runtime_opt.config` for a reduced build). Reloaded on x86, they match ONNX to within 8e-6.
+- **ORT format:** tiny 416 fp32, tiny 416 int8 and RTMPose-t were converted to `.ort` with the ARM target and runtime optimisation (attached to [release v0.1.0](https://github.com/4833R11Y45/juggle-cv/releases/tag/v0.1.0), with `required_operators.with_runtime_opt.config` for a reduced build). Reloaded on x86, they match ONNX to within 8e-6.
 - **XNNPACK:** UNVERIFIED. The installed ORT wheels have no XNNPACK EP; the CPU EP (MLAS) is the measured path.
 - **aarch64 emulation:** not run. qemu-aarch64 is not installed and there is no sudo. ARM functional correctness is UNVERIFIED.
 - **FP16 on phone CPU:** UNVERIFIED. On x86 the fp16 models only halve the file size and give no CPU speed-up; any gain depends on the phone's fp16 kernels or GPU/NNAPI.

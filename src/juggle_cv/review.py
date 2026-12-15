@@ -11,7 +11,7 @@ around the contact, with:
   falls between frames or the ball is moving fast.
 
 Tiles are separated by a grey border so neighbouring crops cannot be mistaken
-for one image. This is how the labels in the README were checked by hand.
+for one image. This is how the labels in docs/EVALUATION.md were checked by hand.
 """
 
 from __future__ import annotations

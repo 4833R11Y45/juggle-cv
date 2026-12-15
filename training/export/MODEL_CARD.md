@@ -4,6 +4,11 @@ All numbers below were measured; anything not measured is marked UNVERIFIED.
 
 ## Files (SHA-256 in `SHA256SUMS`)
 
+Model binaries are not in the repository. [Release v0.1.0](https://github.com/4833R11Y45/juggle-cv/releases/tag/v0.1.0)
+holds the S 640 fp16 and Tiny 416 int8 detectors, RTMPose-s fp32 and the
+ORT-format files with their operator list. The other variants listed here were
+built for the comparisons and are not published.
+
 | File | Use | Input |
 |---|---|---|
 | `football_yolox_s_box2_latest_640.onnx` (+ `_fp16`, `_int8`, `_int8_fphead`) | **accurate** profile (fp16 on GPU) | 1x3x640x640 |

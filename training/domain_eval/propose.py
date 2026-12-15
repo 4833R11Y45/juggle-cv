@@ -38,7 +38,7 @@ def main() -> None:
         bb, bs = res["ball"]
         cands = [(b, s, "full") for b, s in zip(bb[:3], bs[:3])]
         roi = []
-        for b, s, _ in cands:
+        for b, _, _ in cands:
             d = max(min(b[2] - b[0], b[3] - b[1]), 8)
             side = int(min(max(0.12 * min(H, W), 5 * d), H, W))
             cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2

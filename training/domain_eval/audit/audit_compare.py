@@ -1,9 +1,13 @@
 """Compare blind hand readings of ball extent with the evaluation labels and
 with each detector's matched boxes (label-bias audit). Regenerates the crop
 geometry of the audit tiles with the same seed as the sheet generator."""
-import json, random, sys
+import json
+import random
+import sys
 from pathlib import Path
+
 import numpy as np
+
 H = Path(__file__).resolve().parent
 L = [r for r in json.load(open(H.parent / "domain_eval_labels.json"))["frames"] if r["ball"] and not r["occluded"] and not r["edge"]]
 rng = random.Random(1); sel = []
@@ -31,7 +35,8 @@ for name, f in [("label", lambda r: r["d_label"])]:
         e = np.array([f(r)/r["d_hand"]-1 for r in rows if fil(r)])
         res[f"{name}_vs_hand_{g}"] = {"n": len(e), "mean": float(e.mean()), "median": float(np.median(e)), "std": float(e.std())}
 sys.path.insert(0, str(H.parents[1]))
-from common.metrics import iou, ball_diameter
+from common.metrics import iou
+
 for dn in sys.argv[1:]:
     D = json.load(open(H.parents[1] / "results/domain" / f"{dn}_dets.json"))
     for g, fil in (("all", lambda r: True), ("blurred", lambda r: r["blurred"]), ("sharp", lambda r: not r["blurred"])):

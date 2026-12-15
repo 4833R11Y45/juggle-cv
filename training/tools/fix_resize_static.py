@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import onnx
 import onnxruntime as ort
-from onnx import helper, numpy_helper, shape_inference
+from onnx import numpy_helper, shape_inference
 
 src, dst = sys.argv[1], sys.argv[2]
 m = shape_inference.infer_shapes(onnx.load(src))

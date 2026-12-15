@@ -14,4 +14,4 @@
   - `train/fetch_export_eval.sh _box2 latest s tiny`
   - `train/quant_eval_box2.sh`
 - Evaluation: domain labels are in `domain_eval/domain_eval_labels.json`; metrics in `results/domain/`; public splits in `results/public/`; pose in `results/pose_compare*.json` and `results/person_box_pose*.json`.
-- Round-1 ONNX variants (superseded) were moved to `~/football_cv_data/export_box1/`.
+- Round-1 ONNX variants are superseded and not published.
