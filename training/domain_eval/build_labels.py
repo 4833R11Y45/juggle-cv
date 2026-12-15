@@ -1,7 +1,7 @@
-"""Build the domain evaluation labels from proposals + human review decisions.
+"""Build the domain evaluation labels from proposals + an AI agent's review decisions.
 
 Inputs (in ~/football_cv_data/domain_eval): frames_index.json, proposals.json.
-Inputs (here): review_decisions.json, condition_tags.json (optional, made by eye).
+Inputs (here): review_decisions.json, condition_tags.json (optional, judged by the AI agent).
 Output: training/domain_eval/domain_eval_labels.json  (one record per frame).
 
 Per frame:
@@ -12,7 +12,7 @@ Per frame:
           the overview sheets; not tightened by hand)
   edge: ball box touches the image border (computed)
   small: ball diameter < 32 px at the 640 detector input (computed)
-  blurred / occluded: judged by eye (condition_tags.json)
+  blurred / occluded: judged by the AI agent (condition_tags.json)
 """
 
 from __future__ import annotations

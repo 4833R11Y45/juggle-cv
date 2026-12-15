@@ -1,4 +1,4 @@
-"""Proposals for balls the full-frame pass missed: a human gives an approximate
+"""Proposals for balls the full-frame pass missed: the AI labeller gives an approximate
 centre and size (read off a grid view); YOLOX-L is run on a crop of 3x that
 size around it (upsampled to 640, like the pipeline's ROI pass) at a very low
 threshold, and the best box near the given point is returned. The result is

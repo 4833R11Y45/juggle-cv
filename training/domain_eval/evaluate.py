@@ -1,4 +1,4 @@
-"""Evaluate a YOLOX ONNX detector on the hand-checked domain evaluation set.
+"""Evaluate a YOLOX ONNX detector on the AI-checked domain evaluation set.
 
   python evaluate.py --model PATH --classes person=0,ball=32 --name coco_yolox_m [--device cuda]
 

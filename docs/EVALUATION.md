@@ -4,19 +4,28 @@ Every test behind the numbers in the [README](../README.md), round by round,
 including the runs that went badly. The short version is in
 [How well does it work](../README.md#how-well-does-it-work).
 
-1. [Blind final test on unseen clips](#blind-final-test-on-unseen-clips)
-2. [Guards added after the first blind test](#guards-added-after-the-first-blind-test)
-3. [Development clips](#development-clips)
-4. [Results on the development clips](#results-on-the-development-clips)
-5. [Changes after review](#changes-after-review)
+1. [Who did the labelling](#who-did-the-labelling)
+2. [Blind final test on unseen clips](#blind-final-test-on-unseen-clips)
+3. [Guards added after the first blind test](#guards-added-after-the-first-blind-test)
+4. [Development clips](#development-clips)
+5. [Results on the development clips](#results-on-the-development-clips)
+6. [Changes after review](#changes-after-review)
 
 Clip names such as `g16` and `1hE` are short for the test files: `g16` is
 UCF101 group 16 (`g16_c02`), `1hE` is the Kinetics-600 clip whose ID starts
 with those letters.
 
+## Who did the labelling
+
+AI agents, not people. "The tester" below is an AI agent that worked
+separately from the agents that wrote the code and trained the models, and
+wrote its labels before seeing the pipeline's output. "The developer" is the
+agent that wrote the pipeline. No person has recounted the contacts yet, so
+recall and precision measure agreement with an AI labeller.
+
 ## Blind final test on unseen clips
 
-After development stopped, a separate tester collected 17 unseen clips,
+After development stopped, the tester collected 17 unseen clips,
 judged 15 of them usable, and labelled every contact frame by frame
 **before** seeing any pipeline output. The pipeline was run once per
 profile with default settings and scored against those labels (round 1).
@@ -155,7 +164,7 @@ ball). Counted touches on the clean clips did not change.
 
 All ten Mixkit clips (42524, 42537, 42540, 42541, 42544, 43487, 43490, 43501,
 43511, 43513) are development data: the rules were built and tuned on them,
-partly after an independent tester's frame-by-frame counts, so their figures
+partly after the tester's frame-by-frame counts, so their figures
 are optimistic. In-scope recall / precision against the tester's lists
 (±2 frames, contacts inside ranges the pipeline marks as out of scope or low
 confidence excluded), with the guards:
@@ -174,7 +183,7 @@ ranges depend on what is detected. Per-clip detail for `pretrained` is in
 
 ### History: first run on the five newer development clips
 
-A separate tester picked five new Mixkit clips, wrote down every contact they
+The tester picked five new Mixkit clips, wrote down every contact they
 could see frame by frame, and only then ran the pipeline once with default
 settings. The table below is that first run. Since then the failures it
 exposed have been worked on using these clips, so all ten clips are now
@@ -259,10 +268,10 @@ The first five development clips are 1080p stock clips from Mixkit (see
 [Credits](../README.md#credits-and-licences)). The source files are 23.976 fps, H.264, without audio.
 Three are landscape 1920x1080, and two (42541, 42540) are portrait 1080x1920. They are not in this repository.
 
-### Contacts and labels against hand counts
+### Contacts and labels against the agents' counts
 
-Two people stepped through the clips frame by frame and wrote down every
-contact before looking at the output: me for 42541, and an independent tester
+Two AI agents stepped through the clips frame by frame and wrote down every
+contact before looking at the output: the developer for 42541, and the tester
 for 43490, 43487, 42524 and 42540 (the tester marked each contact as sure or
 unsure). "Matched" means within 2 frames. Part agreement is by part (foot,
 shin, thigh, ...) over matched contacts that the pipeline attributed; side is
@@ -271,7 +280,7 @@ seen, but the pipeline was then changed after comparing with them (see
 [Changes after review](#changes-after-review)), so the table measures fit to
 these clips, not accuracy on new footage.
 
-| Clip | Hand-counted contacts (sure + unsure) | Sure matched | Unsure matched | Extra | Part agreement | Counted touches reported |
+| Clip | Contacts counted (sure + unsure) | Sure matched | Unsure matched | Extra | Part agreement | Counted touches reported |
 |---|---|---|---|---|---|---|
 | 42541 (slow motion; mine) | 11 + 1 | 11/11 | 0/1 (soft thigh cushion f252) | 0 | 10/10, plus 1 `unknown` (contact below the frame) | 11 |
 | 43490 (tester) | 20 + 3 | 17/20 | 2/3 | 0 | 17/19 | 19 |
@@ -280,7 +289,7 @@ these clips, not accuracy on new footage.
 | 42540 (tester) | 6 + 10 | 4/6 | 4/10 | 1 | 4/4, plus 4 `unknown` | 8 |
 
 The tester's 43490 count is 23 including unsure contacts; the earlier README
-figure of 20 was my count and did not include the sole stop at f149.5, the
+figure of 20 was the developer's count and did not include the sole stop at f149.5, the
 sole landing at f290 or the unsure f163.5. The sure contacts still missed:
 
 * 43490 f2.5: kick-up from a rolling ball in the first frames, merged into
@@ -292,24 +301,25 @@ sole landing at f290 or the unsure f163.5. The sure contacts still missed:
 * 42540 f275: a header with the ball mostly out of frame (44% of 42540's
   frames have an accepted ball, against 90-98% on the other clips).
 
-Label disagreements and extras, with my reading of the frames:
+Label disagreements and extras, with the developer's reading of the
+frames:
 
 * Shin versus foot: 43490 f211, 43487 f327 (sure) and 43487 f285.5 (unsure)
   are labelled shin where the tester sees the foot. The ball centre lies
   beside the lower shin on these instep contacts; the shin/foot split is a
-  modelling choice I have not fixed.
+  modelling choice that has not been fixed.
 * 43487 f436: labelled `right_thigh`; the tester (unsure) sees the right
   hand/forearm. The wrist keypoint is on the ball and the thigh is also within
-  contact range, so I cannot tell from the frames.
+  contact range, so the frames do not settle it.
 * 43487 f555.5 `right_shin` and f389.9 `right_foot` where the tester (unsure)
   sees a ground bounce.
 * 43487 f300.8 (extra): the ball rises past the hip and drops next to the
   thigh at f300-301. The arc before it (f296-300) fits gravity and the one
   after it starts with a different velocity, so the pipeline reports a thigh
-  touch. The tester saw no contact. From the frames I cannot tell whether the
-  thigh brushed the ball; I count it as an extra.
+  touch. The tester saw no contact. The frames do not show whether the
+  thigh brushed the ball; it is counted as an extra.
 * 42540 f337.9 (handball): the tester was unsure about a chest contact
-  there. The player is a close-up with the ball at the bottom edge; I count
+  there. The player is a close-up with the ball at the bottom edge; the developer counts
   it as an extra. A chest touch reported at f328.5 in the first round, with
   no visible contact, disappeared when the tracker started accepting balls
   cut by the frame edge (see below).
@@ -344,7 +354,7 @@ during a kick, which shows up as legs that appear crossed relative to the hips
   set (42540 f37) would have come out wrong.
 
 Two sets of contacts with a side written down by the tester before seeing the
-output: the 38 contacts used to develop these rules (I checked one of them,
+output: the 38 contacts used to develop these rules (the developer checked one of them,
 43487 f475, in the frames and corrected it: the kicking foot is on the image
 right, the player's left while facing the camera, so the pipeline's
 `left_foot` was right), and a list for 42541 that the tester made in the
@@ -382,10 +392,10 @@ neighbours) is not implemented.
 
 The detector is COCO-trained. COCO has no football class, only "sports ball"
 (class 32), and that class finds the balls in these clips. Rates come from 30
-evenly spaced frames per clip. I hand-labelled whether the ball was visible
+evenly spaced frames per clip. The developer labelled whether the ball was visible
 (even partly) in each frame:
 
-| Clip | Ball visible (hand) | Raw full-frame box on the ball | Accepted by the tracker | Accepted when not visible |
+| Clip | Ball visible (developer's label) | Raw full-frame box on the ball | Accepted by the tracker | Accepted when not visible |
 |---|---|---|---|---|
 | 42541 | 30/30 | 30/30 | 30/30 | 0 |
 | 42524 | 29/30 | 29/29 | 28/29 | 0/1 |
@@ -404,7 +414,7 @@ the share with a box accepted by the tracker.
 The diameter of each detection is the shorter side of the detector box. Motion
 blur stretches the box along the motion, so the shorter side is the better
 estimate. For a ball cut by the image border, the side along the border is used
-instead, and the centre is moved one radius in from the inner edge. I compared
+instead, and the centre is moved one radius in from the inner edge. The developer compared
 the drawn circle with the ball edge on 10 zoomed crops per clip:
 
 * Ball inside the frame: the circle sits on the visible edge in most crops. In
@@ -446,8 +456,7 @@ How to read this:
 * The two night clips (43490, 43487) are presumably real time. They give
   g_rel ≈ 0.93 rather than 1.0, a 7% shortfall. Possible causes include
   detector boxes slightly larger or smaller than the ball, a ball that is not
-  exactly 0.2196 m, perspective (the ball is not at the depth of the plane I
-  measure in), and lens distortion. I have not separated these causes. The
+  exactly 0.2196 m, perspective (the ball is not at the depth of the plane being measured), and lens distortion. These causes have not been separated. The
   tester estimated the scale a third way, from the person box height, and got
   a person-height ratio of 0.79 on 43490 versus 0.91 on 43487. Both clips have
   the same ball and gravity agreement (0.93), so the ball scale is not the
@@ -506,7 +515,7 @@ Label agreement is an exact string match. With the side check, a label can
 switch between `right_foot` and `foot` (side uncertain) when keypoints move by
 a few pixels between encodings, and that counts as a disagreement here.
 With the current code 43487's agreement is 0.83-0.95 on the re-encoded
-copies (it was 0.94-1.00 before the side check); I have not measured how much
+copies (it was 0.94-1.00 before the side check); it has not been measured how much
 of the drop comes from side flips. The table was re-run with the final code
 (`outputs/invariance/invariance.json`).
 
@@ -528,13 +537,12 @@ encoding alone, which is another reason not to trust the side on new
 footage. Contact times and heights are stable.
 
 **50 fps and above are validated only on synthetic data and on re-timed
-copies of 24 fps footage.** I could not test native high-frame-rate footage:
-the stock sites I tried refused automated download, so there was none to test.
+copies of 24 fps footage.** Native high-frame-rate footage was not tested:
+the stock sites tried refused automated download, so there was none to test.
 
 ## Changes after review
 
-An independent tester checked the outputs against their own frame-by-frame
-counts. What changed, with measurements:
+The tester checked the outputs against its own frame-by-frame counts. What changed, with measurements:
 
 * **Cache.** The detection cache was keyed on the file name only, so a
   different video with the same name reused stale detections. It is now keyed
@@ -589,7 +597,7 @@ counts. What changed, with measurements:
 Panel overlap is measured on every frame against the convex hull of the
 person's confident keypoints (score above 0.35) and against the ball circle.
 Frames in which the HUD or the event label overlaps the body hull or the
-ball, by my measurement:
+ball, by the developer's measurement:
 
 | Clip (frames) | HUD over body | HUD over ball | Label over body | Label over ball | Label cut by the edge |
 |---|---|---|---|---|---|
@@ -599,13 +607,13 @@ ball, by my measurement:
 | 42540 (432) | 117 | 1 | 31 | 16 | 0 |
 | 42541 (351) | 75 | 0 | 29 | 4 | 0 |
 
-The tester's independent measurement of label over body on the landscape
+The tester's separate measurement of label over body on the landscape
 clips gives 0, 1 and 1 frames on 43490, 43487 and 42524; the two
 measurements differ in detail, and neither is zero everywhere. In the two
 portrait close-ups the body hull covers most of the frame: in 73 frames of
 42540 and 68 of 42541 every HUD corner overlaps it, so those overlaps cannot
 be avoided at this HUD size. The rest come from the 0.75 s minimum stay in a
-corner, which I kept because switching corners every few frames was worse to
+corner, which was kept because switching corners every few frames was worse to
 watch. Labels in close-ups sit within 20% of the frame's short side of the
 contact, which with a ball a third of the frame wide means some overlap with
 the ball or body; on 42540 f179 and f338 a label touches the ball ring.

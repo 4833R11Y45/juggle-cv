@@ -3,7 +3,7 @@
 Runs COCO YOLOX-L (the largest COCO model available, used only as a proposal
 generator) at low thresholds on every frame, full frame plus a pipeline-style
 ROI pass (crop around each of the top ball candidates, upsampled to 640).
-Every proposal is then checked by eye and corrected (see review tools); these
+Every proposal is then checked by an AI agent and corrected (see review tools); these
 proposals are never used as labels without review.
 """
 

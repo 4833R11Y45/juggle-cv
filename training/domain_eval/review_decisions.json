@@ -1,5 +1,5 @@
 {
- "_doc": "Human review decisions applied to proposals.json by build_labels.py. Frame keys are indices into frames_index.json. Default for every frame not listed: proposal c0 is the ball, box accepted as is. 'choose': which proposal is the juggled ball. 'none': no visible ball. 'box': box added or replaced by hand (x1,y1,x2,y2 source px), 'src' says where it came from. 'ignore': regions where neither a hit nor a miss counts (ambiguous slivers, a ball hidden behind a foot, static spare balls on the floor). 'tags': conditions judged by eye.",
+ "_doc": "An AI agent's review decisions applied to proposals.json by build_labels.py. Frame keys are indices into frames_index.json. Default for every frame not listed: proposal c0 is the ball, box accepted as is. 'choose': which proposal is the juggled ball. 'none': no visible ball. 'box': box added or replaced by hand (x1,y1,x2,y2 source px), 'src' says where it came from. 'ignore': regions where neither a hit nor a miss counts (ambiguous slivers, a ball hidden behind a foot, static spare balls on the floor). 'tags': conditions judged by eye.",
  "choose": {
   "388": 1,
   "389": 1,

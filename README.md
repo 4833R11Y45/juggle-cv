@@ -25,6 +25,10 @@ stock COCO model. On unseen blurry clips it doubled recall, from 0.26 to 0.55. I
 weakness was players cut off by the frame edge, so the default profile uses
 the fine-tuned model for the ball and the stock model for the player.
 
+**How it was made.** AI agents wrote the code, trained the detector and
+labelled the test clips, under human direction. No person has recounted the
+test labels yet, so read the scores as agreement with an AI labeller.
+
 Phone speed has not been measured yet. Test method and failures:
 [How well does it work](#how-well-does-it-work) and
 [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -53,8 +57,9 @@ overlay videos that `juggle-cv analyze` writes it is legible.
 
 ## How well does it work
 
-Tested on 15 clips the pipeline had never seen. A separate tester marked
-every contact frame by frame before seeing any output. Recall is the share of
+Tested on 15 clips the pipeline had never seen. A separate AI
+agent ("the tester") marked every contact frame by frame before seeing any
+output; no person has checked those labels yet. Recall is the share of
 real contacts that were found; precision is the share of reported touches
 that were real. A match is within ±2 frames.
 
@@ -93,8 +98,8 @@ earlier rounds are in [docs/EVALUATION.md](docs/EVALUATION.md).
 ## Models: what was trained, and the twist
 
 The first version used COCO-pretrained YOLOX-M (ball = "sports ball") and
-RTMPose-m. A second developer then fine-tuned YOLOX-S and YOLOX-Tiny on two
-classes (person, ball) and exported quantised versions for phones; the model
+RTMPose-m. YOLOX-S and YOLOX-Tiny were then fine-tuned on two classes
+(person, ball), and quantised versions were exported for phones; the model
 card is `training/export/MODEL_CARD.md` and the phone notes are
 [training/PHONE_BENCHMARK.md](training/PHONE_BENCHMARK.md).
 
@@ -107,11 +112,11 @@ fine-tuning was for. The default profile now takes the ball from the
 fine-tuned S and the person from the pretrained COCO-M, which runs only once a
 second with the person box carried forward from the pose keypoints in between.
 
-**Detectors on 460 hand-checked frames from the development clips** (model
+**Detectors on 460 AI-checked frames from the development clips** (model
 card; evaluation only, nothing trained or calibrated on them; ball recall at
 score 0.15):
 
-| Model | Ball AP50 | Ball recall | ROI-pass recall | Person recall | Frames with no person box | Ball diameter vs hand (median) |
+| Model | Ball AP50 | Ball recall | ROI-pass recall | Person recall | Frames with no person box | Ball diameter vs AI readings (median) |
 |---|---|---|---|---|---|---|
 | COCO YOLOX-M 640 | 0.983 | 0.959 | 0.920 | 0.998 | 0 | +0.5% |
 | COCO YOLOX-S 640 | 0.970 | 0.901 | 0.803 | 0.996 | 0 | n/m |
@@ -209,8 +214,8 @@ Per touch (`touches.csv`, `analysis.json`):
   separate the sides, the label has no side (`foot`, `shin`, `thigh`; shown as
   "Foot") and `side_note` says why (legs overlap, legs appear crossed, player
   side-on, twisting, other leg not visible). The pose model's own side for
-  these contacts is not reported: it was right in only 3 of 12 checked by
-  hand. See [Left and right](docs/EVALUATION.md#left-and-right).
+  these contacts is not reported: it was right in only 3 of 12
+  checked by the AI tester. See [Left and right](docs/EVALUATION.md#left-and-right).
 * `confidence` in [0, 1], the runner-up part, `observed` (false if the ball
   was not seen around the contact), `keypoint_score` (the lowest pose score
   among the keypoints that define the chosen part) and `contact_x_img`,
@@ -268,8 +273,8 @@ timestamps, duplicated frames, audio and HDR tags.
 ### Scale
 
 The ball is the ruler. By default it is a FIFA size 5 ball. The FIFA manual
-gives the circumference range 68.0-70.0 cm; I use its midpoint, 69.0 cm (my
-choice, not a figure from the manual), so the diameter is 0.2196 m ± 1.4%. Source: FIFA
+gives the circumference range 68.0-70.0 cm; this project uses its
+midpoint, 69.0 cm (a choice, not a figure from the manual), so the diameter is 0.2196 m ± 1.4%. Source: FIFA
 Quality Programme for Footballs, Testing Manual 2018,
 <https://digitalhub.fifa.com/m/4e93a32cd03542cf/original/testing-manual-fifa-quality-programme-for-footballs-2018.pdf>.
 The balls in the development clips look like size 5 match balls, but neither their
@@ -363,7 +368,7 @@ flowchart TD
     D1["Open Images V7 (CC BY 2.0)<br/>+ box2boxcam (CC BY 4.0)"] --> D2["Build 2-class dataset<br/>person, ball; close-up crops"]
     D2 --> T1["Fine-tune YOLOX-S and YOLOX-Tiny<br/>(Modal, L40S GPU)"]
     T1 --> E1["Export ONNX<br/>FP16, static INT8, ORT mobile format"]
-    E1 --> E2["Domain check on 460 hand-checked frames<br/>MODEL_CARD.md, SHA-256 pins"]
+    E1 --> E2["Domain check on 460 AI-checked frames<br/>MODEL_CARD.md, SHA-256 pins"]
     U1["Upstream pretrained<br/>COCO YOLOX (Megvii), RTMPose Halpe-26 (OpenMMLab)"]
   end
 
@@ -409,8 +414,8 @@ flowchart TD
     direction TB
     X1["117 unit tests"]
     X2["Encoding invariance<br/>scripts/eval_invariance.py"]
-    X3["10 development clips<br/>hand-counted contacts"]
-    X4["Blind test, 15 unseen clips<br/>UCF101, Kinetics-600, archive.org"]
+    X3["10 development clips<br/>contacts counted by an AI agent"]
+    X4["Blind test, 15 unseen clips<br/>UCF101 and Kinetics-600"]
   end
   O1 --> X2
   O1 --> X3
@@ -456,7 +461,7 @@ image plane, with sizes in ball radii. 2D Halpe-26 also gives heel and toe
 keypoints, which a foot needs.
 
 **Touches from physics, not from keypoint proximity.** Between touches, the
-ball is a projectile, so I fit parabolas to the ball track. A touch is where
+ball is a projectile, so parabolas are fitted to the ball track. A touch is where
 one fitted arc ends and the next begins: the time of closest approach between
 the two curves, computed exactly as the roots of a cubic. This gives
 sub-frame timing. The synthetic tests reach a mean error of 0.01-0.05 frames
@@ -475,7 +480,7 @@ of the frame, seconds, or diameters per second. Sample counts, such as the
 minimum points per arc, are derived from the measured frame interval. Results
 do not depend on the file name: the name only sets the output folder, and the
 detection cache is keyed on the file's content, not its name. The only per-video input is the optional
-ball diameter. Some values are heuristics I chose, such as limb thickness in
+ball diameter. Some values are chosen heuristics, such as limb thickness in
 ball radii and the shin/foot split; `config.py` marks them as such.
 
 **Camera motion.** All five clips are handheld or moving. Background features
@@ -572,8 +577,8 @@ These are proposals, not plans; unless a bracket says otherwise, none of them is
   nothing to flag there.]
 * **A ball detector fine-tuned for footballs.** [Done; see
   [Models](#models-what-was-trained-and-the-twist). It doubled recall on the
-  low-resolution blind clips, but its boxes are 2-3% larger than hand
-  readings, so metric heights from it come out about that much short (a
+  low-resolution blind clips, but its boxes are 2-3% larger than the
+  AI agent's readings, so metric heights from it come out about that much short (a
   stated uncertainty term, not corrected), and its person class misses
   bodies cut by the frame edge, hence the COCO person detector in the
   default profile.]
@@ -648,7 +653,7 @@ Known failure modes on the development clips:
   check now uses short raw-track windows with clear curvature (at least 0.2
   diameters), outside marked ranges, and needs at least 5 of them.
 * **Slow motion that cannot be decided**: on 42537 the tester judged the
-  footage slow motion by eye. Its arcs give two clusters of g_rel (0.48-0.68
+  footage slow motion from the images. Its arcs give two clusters of g_rel (0.48-0.68
   and 0.04-0.06) under a panning camera, so the evidence does not settle it.
   `scale.playback_speed` is now `undetermined` there (and on 42544), with a
   note, instead of silently assuming real time.
@@ -839,8 +844,8 @@ pytest -q        # 117 tests, under a minute on the machine above; no videos, mo
   from release 0.1.1rc0, and YOLOX 0.3.0 for the fine-tuning.
 * RTMPose (OpenMMLab MMPose), Apache-2.0: RTMPose-m
   (`rtmpose-m_simcc-body7_pt-body7-halpe26_700e-256x192`) and RTMPose-s,
-  Halpe-26. Their training datasets have their own terms, which I have not
-  reviewed.
+  Halpe-26. Their training datasets have their own terms, which have not
+  been reviewed here.
 * Fine-tuning data: Open Images Dataset V7 (Kuznetsova et al., 2020;
   annotations CC BY 4.0, Google LLC; each image CC BY 2.0 by its Flickr
   author, listed in `training/export/ATTRIBUTION_openimages.tsv`) and

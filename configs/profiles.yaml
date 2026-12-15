@@ -40,7 +40,7 @@ profiles:
       pose: rtmpose_m_halpe26_256x192
       device: auto
       threads: 0
-      diameter_bias_rel: 0.029  # model card: median +2.9 % against hand readings
+      diameter_bias_rel: 0.029  # model card: median +2.9 % against an AI agent's readings
     detection:
       person_score: 0.35
       ball_score: 0.15
@@ -77,7 +77,7 @@ profiles:
       device: cpu
       threads: 4
       detector_classes: {person: 0, ball: 1}
-      diameter_bias_rel: 0.016  # model card: median +1.6 % against hand readings
+      diameter_bias_rel: 0.016  # model card: median +1.6 % against an AI agent's readings
     detection:
       person_score: 0.35
       ball_score: 0.15

@@ -36,8 +36,8 @@ class ModelConfig:
     # person detector the main one is asked for the ball only.
     person_detector: str = ""
     person_detector_classes: dict[str, int] = field(default_factory=dict)
-    # Measured median bias of the detector's ball diameter against hand
-    # readings (model card), added to the height uncertainty as a systematic
+    # Measured median bias of the detector's ball diameter against an
+    # AI agent's readings (model card), added to the height uncertainty as a systematic
     # term. No correction is applied.
     diameter_bias_rel: float = 0.0
 
@@ -220,7 +220,7 @@ class AttributionConfig:
     # contact (ball diameters per second, over +-motion_window_s) while the
     # other ankle moves faster and is higher is the standing leg, which often overlaps the
     # ball in 2D without touching it. Its cost gets planted_penalty_radii.
-    # Heuristics, checked against hand-labelled sides (docs/EVALUATION.md).
+    # Heuristics, checked against labelled sides (docs/EVALUATION.md).
     motion_window_s: float = 0.1
     planted_speed_diameters_per_s: float = 1.0
     planted_penalty_radii: float = 0.8

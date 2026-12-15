@@ -1,5 +1,5 @@
 {
-"_doc": "Judged by eye on ball crops (one pass over all labelled balls). blurred = visible motion blur; occluded = a noticeable part of the ball hidden by the body.",
+"_doc": "Judged by an AI agent on ball crops (one pass over all labelled balls). blurred = visible motion blur; occluded = a noticeable part of the ball hidden by the body.",
 "blurred": [
 "17",
 "21",

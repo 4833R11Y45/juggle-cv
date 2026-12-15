@@ -3,7 +3,7 @@ domain evaluation frames.
 
 The reference is RTMPose-m (fp32), not ground truth: the numbers are the
 change a swap would cause, not absolute accuracy. All variants get the same
-person box (the hand-checked main-person label), so detector differences are
+person box (the AI-checked main-person label), so detector differences are
 excluded. Pre/post-processing replicates src/juggle_cv/models/rtmpose.py
 (bbox padding 1.25, affine crop 192x256, ImageNet mean/std on RGB, SimCC
 argmax with split ratio 2).

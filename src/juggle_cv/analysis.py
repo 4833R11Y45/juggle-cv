@@ -281,7 +281,7 @@ def analyse(fd: FrameData, ball: BallSpec, cfg: PipelineConfig) -> AnalysisResul
                 side_note = "side from the ankle's image position (pose model's leg names swapped)"
             elif not chk.supported:
                 # The pose model's side is not reported: it was right in only
-                # 3 of 12 such contacts checked by hand.
+                # 3 of 12 such contacts checked.
                 label = label.partition("_")[2]
                 side_note = chk.reason
             elif np.isfinite(att.side_margin) and att.side_margin < ac.side_min_margin_radii:

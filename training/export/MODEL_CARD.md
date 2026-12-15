@@ -66,7 +66,7 @@ built for the comparisons and are not published.
 ### Domain set
 
 - **Frames:** 460 frames from the 10 permitted clips, 46 per clip. 413 balls and 47 no-ball frames.
-- **Hand checks:** every frame was hand-checked. 13 boxes were added or replaced, 5 choices were changed, 5 false proposals were rejected, and 6 ambiguous balls were turned into ignore regions.
+- **Checks:** every frame was checked by an AI agent looking at the image, not by a person. "Hand" in the tables and file names below means that agent's readings. 13 boxes were added or replaced, 5 choices were changed, 5 false proposals were rejected, and 6 ambiguous balls were turned into ignore regions.
 - **Use:** evaluation only; nothing was trained or calibrated on these frames.
 - **Labels:** `domain_eval/domain_eval_labels.json`. Frames are regenerated with `domain_eval/extract_frames.py`.
 - **Groups:** original clips 203 balls, holdout clips 210 balls.
@@ -126,7 +126,7 @@ RTMPose-m was run from each detector's chosen person box and compared with pose 
 
 ## Known weaknesses
 
-- **Ball diameter is about 2-3 % too large** against blind hand readings (S round 2: median +2.9 %; COCO-M +0.5 %).
+- **Ball diameter is about 2-3 % too large** against the AI agent's blind readings (S round 2: median +2.9 %; COCO-M +0.5 %).
   - It is also about 2 % too large against Open Images val/test labels (non-eval).
   - Metric scale ∝ 1/diameter, so metric distances would come out about 2-3 % short.
   - The source labels are not looser than the teacher (median ratio 1.006 on Open Images, 0.995 on box2boxcam), so teacher-refined boxes would not fix it.

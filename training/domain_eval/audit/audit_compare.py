@@ -1,4 +1,4 @@
-"""Compare blind hand readings of ball extent with the evaluation labels and
+"""Compare an AI agent's blind readings of ball extent with the evaluation labels and
 with each detector's matched boxes (label-bias audit). Regenerates the crop
 geometry of the audit tiles with the same seed as the sheet generator."""
 import json
