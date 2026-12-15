@@ -282,7 +282,7 @@ these clips, not accuracy on new footage.
 
 | Clip | Contacts counted (sure + unsure) | Sure matched | Unsure matched | Extra | Part agreement | Counted touches reported |
 |---|---|---|---|---|---|---|
-| 42541 (slow motion; mine) | 11 + 1 | 11/11 | 0/1 (soft thigh cushion f252) | 0 | 10/10, plus 1 `unknown` (contact below the frame) | 11 |
+| 42541 (slow motion; developer) | 11 + 1 | 11/11 | 0/1 (soft thigh cushion f252) | 0 | 10/10, plus 1 `unknown` (contact below the frame) | 11 |
 | 43490 (tester) | 20 + 3 | 17/20 | 2/3 | 0 | 17/19 | 19 |
 | 43487 (tester) | 36 + 11 | 36/36 | 5/11 | 1 | 36/41 | 41 |
 | 42524 (tester) | 15 + 2 | 15/15 | 0/2 | 0 | 9/9, plus 6 `unknown` | 15 |

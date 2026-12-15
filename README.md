@@ -135,16 +135,15 @@ quantised convolution in the first stage is enough), so pose stays FP32/FP16.
 
 | Profile | Ball detector | Person detector | Pose | Model files | Dev in-scope R / P | Blind all-clip R / P | CPU fps, 1 / 4 threads | CUDA fps |
 |---|---|---|---|---|---|---|---|---|
-| `accurate` (default) | fine-tuned S, FP16 | COCO YOLOX-M, once a second | RTMPose-m | 17.9 + 101.3 + 55.7 MB | 0.58 / 0.87 | 0.69 / 0.81 | 3.14 / 5.72 | 25.4 |
-| `pretrained` | COCO YOLOX-M | same model | RTMPose-m | 101.3 + 55.7 MB | 0.60 / 0.92 | 0.50 / 0.89 | 1.40 / 2.90 | 17.0 |
-| `finetuned_s` | fine-tuned S, FP16 | same model | RTMPose-m | 17.9 + 55.7 MB | 0.57 / 0.87 | 0.70 / 0.80 (first run) | 3.23 / 5.38 | 24.4 |
-| `mobile` | fine-tuned Tiny 416, INT8 | same model | RTMPose-s | 5.5 + 22.8 MB | 0.56 / 0.88 | 0.67 / 0.73 (first run) | 12.7 / 17.8 | n/a |
-| `mobile_split` | fine-tuned Tiny 416, INT8 | COCO YOLOX-Tiny, once a second | RTMPose-s | 5.5 + 20.2 + 22.8 MB | 0.58 / 0.89 | 0.67 / 0.75 | 13.0 / 12.0 | n/a |
+| `accurate` (default) | fine-tuned S, FP16 | COCO YOLOX-M, once a second | RTMPose-m | 17.9 + 101.3 + 55.7 MB | 0.58 / 0.87 | 0.69 / 0.81 | 3.08 / 5.98 | 25.4 |
+| `pretrained` | COCO YOLOX-M | same model | RTMPose-m | 101.3 + 55.7 MB | 0.60 / 0.92 | 0.50 / 0.89 | 1.47 / 2.92 | 17.0 |
+| `finetuned_s` | fine-tuned S, FP16 | same model | RTMPose-m | 17.9 + 55.7 MB | 0.57 / 0.87 | 0.70 / 0.80 (first run) | 3.45 / 6.67 | 24.4 |
+| `mobile` | fine-tuned Tiny 416, INT8 | same model | RTMPose-s | 5.5 + 22.8 MB | 0.56 / 0.88 | 0.67 / 0.73 (first run) | 14.0 / 21.9 | n/a |
+| `mobile_split` | fine-tuned Tiny 416, INT8 | COCO YOLOX-Tiny, once a second | RTMPose-s | 5.5 + 20.2 + 22.8 MB | 0.58 / 0.89 | 0.67 / 0.75 | 13.6 / 17.6 | n/a |
 
 Speeds are inference throughput on one laptop (Intel i5-13420H, RTX 3050 6 GB
-Laptop, WSL2, ONNX Runtime 1.32), clip 43487, 90 frames, median of 3 runs;
-the CPU was shared with other jobs, so the 4-thread figures are noisy (see
-[Speed](#speed)). INT8 models run their quantise/dequantise nodes on the CPU
+Laptop, WSL2, ONNX Runtime 1.32), clip 43487, 90 frames, median of 3 runs
+(ranges in [Speed](#speed)). INT8 models run their quantise/dequantise nodes on the CPU
 under CUDA, so CUDA figures for the mobile profiles are not meaningful.
 **Phone speed is unmeasured**: no phone was available. ORT-format files for an
 ARM build and the operator list are attached to
@@ -512,21 +511,21 @@ These are laptop figures; **phone speed is unmeasured**. Clip 43487
 (1920x1080), `juggle-cv benchmark VIDEO --frames 90 --profile NAME --devices
 cpu --threads N` (or `--devices cuda`) after a 2-frame warm-up, three runs per
 setting, median with min-max in brackets. Machine: Intel i5-13420H, NVIDIA RTX
-3050 6 GB Laptop GPU, WSL2 on Windows, ONNX Runtime 1.32. The CPU was shared
-with other jobs during some runs, so the 4-thread figures are noisy and in
-two profiles no faster than 2 threads.
+3050 6 GB Laptop GPU, WSL2 on Windows, ONNX Runtime 1.32. Light
+background work ran during some of the runs. With `mobile_split`, 4 threads
+are no faster than 2, so 2 is enough there.
 
 Inference throughput, frames per second:
 
 | Profile | CPU, 1 thread | CPU, 2 threads | CPU, 4 threads | CUDA | Peak memory, CPU |
 |---|---|---|---|---|---|
-| `accurate` (default) | 3.14 (3.12-3.15) | 5.26 (5.26-5.27) | 5.72 (5.54-5.99) | 25.4 (25.2-26.0) | 760-800 MB |
-| `pretrained` | 1.40 (1.40-1.44) | 2.44 (2.42-2.47) | 2.90 (2.82-2.94) | 17.0 (17.0-17.3) | 640-680 MB |
-| `finetuned_s` | 3.23 (3.22-3.31) | 5.49 (5.46-5.60) | 5.38 (4.51-6.11) | 24.4 (24.4-26.1) | 500-530 MB |
-| `mobile` | 12.7 (12.4-12.8) | 17.6 (16.6-18.5) | 17.8 (17.8-19.2) | (16.0) | 320-360 MB |
-| `mobile_split` | 13.0 (12.9-13.1) | 15.7 (14.5-16.2) | 12.0 (11.2-13.9) | (16.0) | 370-410 MB |
+| `accurate` (default) | 3.08 (2.99-3.22) | 5.20 (5.19-5.39) | 5.98 (5.15-6.05) | 25.4 (25.2-26.0) | 750-820 MB |
+| `pretrained` | 1.47 (1.42-1.48) | 2.50 (2.38-2.54) | 2.92 (2.84-3.15) | 17.0 (17.0-17.3) | 600-680 MB |
+| `finetuned_s` | 3.45 (3.38-3.52) | 5.68 (5.65-5.92) | 6.67 (6.64-7.08) | 24.4 (24.4-26.1) | 490-530 MB |
+| `mobile` | 14.0 (13.1-14.3) | 19.1 (17.3-20.1) | 21.9 (19.4-22.0) | (16.0) | 320-350 MB |
+| `mobile_split` | 13.6 (12.1-13.7) | 18.5 (17.2-19.1) | 17.6 (16.8-18.7) | (16.0) | 360-420 MB |
 
-Per stage, ms per frame, CPU at 1 thread (CUDA for `accurate` in the last
+Per stage, from an earlier run, ms per frame, CPU at 1 thread (CUDA for `accurate` in the last
 column):
 
 | Stage | `pretrained` | `accurate` | `mobile` | `mobile_split` | `accurate`, CUDA |
